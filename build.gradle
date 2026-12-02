@@ -33,8 +33,7 @@ gradlePlugin {
 
 java {
     toolchain {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
+        languageVersion = JavaLanguageVersion.of(17)
     }
 }
 
