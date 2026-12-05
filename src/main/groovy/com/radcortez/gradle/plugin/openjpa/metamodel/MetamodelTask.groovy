@@ -20,7 +20,7 @@ class MetamodelTask extends JavaCompile {
             source(mainJava.srcDirs)
 
             setClasspath(project.configurations.compileClasspath)
-            setDestinationDir(project.file(configuration.metamodelOutputFolder))
+            destinationDirectory.set(project.file(configuration.metamodelOutputFolder))
 
             def openjpaConfig = project.configurations.detachedConfiguration(
                     project.dependencies.create(configuration.metamodelDependency))
@@ -33,7 +33,7 @@ class MetamodelTask extends JavaCompile {
                     "-processor", "org.apache.openjpa.persistence.meta.AnnotationProcessor6"
             ]
 
-            mainJava.srcDir(destinationDir)
+            mainJava.srcDir(destinationDirectory)
         }
     }
 }
